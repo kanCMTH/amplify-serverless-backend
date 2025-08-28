@@ -23,12 +23,12 @@ function closeDialog() {
 }
 
 function signIn() {
-    signOut();
     authStore.userAuthenticated = true;
     authDialogSignInState.showDialog = false;
 }
 
-function signOutUser() {
+async function signOutUser() {
+    await signOut();
     authStore.userAuthenticated = false;
     authDialogSignOutState.showDialog = false;
 }

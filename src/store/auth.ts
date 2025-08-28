@@ -39,9 +39,11 @@ Hub.listen('auth', async (data) => {
         case 'signedIn':
             const user = await getCurrentUser();
             store.userId = user.userId;
+            store.userAuthenticated = true;
           break;
         case 'signedOut':
             store.userId = '';
+            store.userAuthenticated = false;
           break;
       }
 });  
